@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-01-12T20:11:29.716491",
+  "analyses": {
+    "VariableAnalysis": {
+      "variable_definitions": {
+        "a": [
+          "int",
+          0
+        ],
+        "b": [
+          "int",
+          0
+        ],
+        "sum": [
+          "int",
+          0
+        ],
+        "n": [
+          "int",
+          0
+        ],
+        "x": [
+          "int",
+          0
+        ],
+        "y": [
+          "int",
+          0
+        ],
+        "i": [
+          "int",
+          0
+        ]
+      },
+      "variable_uses": {
+        "sum": [
+          0
+        ],
+        "i": [
+          0,
+          0
+        ]
+      },
+      "undefined_variables": {},
+      "unused_variables": {
+        "a": 0,
+        "b": 0,
+        "n": 0,
+        "x": 0,
+        "y": 0
+      }
+    },
+    "ControlFlowAnalysis": {
+      "basic_blocks": [
+        0,
+        1,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          null,
+          1
+        ],
+        [
+          null,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "block_statements": {
+        "0": [
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'a', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a1690>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'b', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a1210>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'sum', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a1060>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'n', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a11e0>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'x', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a15d0>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'y', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a17e0>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'i', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a1090>})"
+        ],
+        "1": [
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7fa0782a2530>, 'expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a2620>})",
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7fa0782a2a10>, 'expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a2590>})",
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7fa0782a2c50>, 'expr': <src.frontend.ast.ast_nodes.BinaryExpr object at 0x7fa0782a2cb0>})",
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7fa0782a3130>, 'expr': <src.frontend.ast.ast_nodes.BinaryExpr object at 0x7fa0782a3190>})"
+        ],
+        "2": [
+          "ReturnStatement({'line': None, 'col': None, 'expr': <src.frontend.ast.ast_nodes.Literal object at 0x7fa0782a1360>})"
+        ]
+      },
+      "entry_block": 0,
+      "exit_block": 2,
+      "max_depth": 0,
+      "total_blocks": 3,
+      "total_edges": 4
+    },
+    "LoopAnalysis": {
+      "loops": [
+        {
+          "id": 0,
+          "type": "while",
+          "start_line": 0,
+          "depth": 1,
+          "end_line": null
+        }
+      ],
+      "loop_count": 1,
+      "nested_loops": [],
+      "loop_variables": {},
+      "invariants": {},
+      "loop_entry_points": {
+        "0": 0
+      },
+      "loop_exit_points": {
+        "0": 1
+      }
+    },
+    "FunctionAnalysis": {
+      "functions": [
+        {
+          "name": "main",
+          "return_type": "int",
+          "parameter_count": 0,
+          "parameters": [],
+          "start_line": 0
+        }
+      ],
+      "function_count": 1,
+      "call_graph": [],
+      "recursive_functions": [],
+      "function_signatures": {
+        "main": {
+          "return_type": "int",
+          "parameters": []
+        }
+      },
+      "parameter_counts": {
+        "main": 0
+      },
+      "max_parameter_count": 0,
+      "average_parameter_count": 0.0
+    }
+  }
+}

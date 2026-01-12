@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-01-12T20:11:29.766897",
+  "analyses": {
+    "VariableAnalysis": {
+      "variable_definitions": {
+        "sum": [
+          "int",
+          0
+        ],
+        "i": [
+          "int",
+          0
+        ]
+      },
+      "variable_uses": {
+        "i": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sum": [
+          0
+        ]
+      },
+      "undefined_variables": {},
+      "unused_variables": {}
+    },
+    "ControlFlowAnalysis": {
+      "basic_blocks": [
+        0,
+        1,
+        2
+      ],
+      "edges": [
+        [
+          0,
+          0
+        ],
+        [
+          null,
+          1
+        ],
+        [
+          null,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "block_statements": {
+        "0": [
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'sum', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7f6a328e1090>})",
+          "Declaration({'line': None, 'col': None, 'var_type': 'int', 'name': 'i', 'init_expr': <src.frontend.ast.ast_nodes.Literal object at 0x7f6a328e1300>})"
+        ],
+        "1": [
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7f6a328e1de0>, 'expr': <src.frontend.ast.ast_nodes.BinaryExpr object at 0x7f6a328e1e40>})",
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7f6a328e1fc0>, 'expr': <src.frontend.ast.ast_nodes.BinaryExpr object at 0x7f6a328e2020>})",
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7f6a328e2200>, 'expr': <src.frontend.ast.ast_nodes.BinaryExpr object at 0x7f6a328e2260>})",
+          "Assignment({'line': None, 'col': None, 'target': <src.frontend.ast.ast_nodes.Identifier object at 0x7f6a328e23e0>, 'expr': <src.frontend.ast.ast_nodes.BinaryExpr object at 0x7f6a328e2440>})"
+        ],
+        "2": [
+          "ReturnStatement({'line': None, 'col': None, 'expr': <src.frontend.ast.ast_nodes.Literal object at 0x7f6a328e1750>})"
+        ]
+      },
+      "entry_block": 0,
+      "exit_block": 2,
+      "max_depth": 0,
+      "total_blocks": 3,
+      "total_edges": 4
+    },
+    "LoopAnalysis": {
+      "loops": [
+        {
+          "id": 0,
+          "type": "while",
+          "start_line": 0,
+          "depth": 1,
+          "end_line": null
+        }
+      ],
+      "loop_count": 1,
+      "nested_loops": [],
+      "loop_variables": {
+        "i": 0
+      },
+      "invariants": {},
+      "loop_entry_points": {
+        "0": 0
+      },
+      "loop_exit_points": {
+        "0": 1
+      }
+    },
+    "FunctionAnalysis": {
+      "functions": [
+        {
+          "name": "main",
+          "return_type": "int",
+          "parameter_count": 0,
+          "parameters": [],
+          "start_line": 0
+        }
+      ],
+      "function_count": 1,
+      "call_graph": [],
+      "recursive_functions": [],
+      "function_signatures": {
+        "main": {
+          "return_type": "int",
+          "parameters": []
+        }
+      },
+      "parameter_counts": {
+        "main": 0
+      },
+      "max_parameter_count": 0,
+      "average_parameter_count": 0.0
+    }
+  }
+}
