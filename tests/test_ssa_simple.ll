@@ -8,5 +8,5 @@ define i32 @"main"()
 {
 entry:
   %"c.0" = mul i32 3, 3
-  ret i32 9
+  ret i32 %"c.0"
 }

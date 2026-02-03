@@ -1,0 +1,5 @@
+digraph SSA {
+    rankdir=TB;
+    node[fontname="Courier New", fontsize=10];
+    edge[fontname="Courier New", fontsize=9];
+}

@@ -1,0 +1,29 @@
+digraph SSA {
+    rankdir=TB;
+    node[fontname="Courier New", fontsize=10];
+    edge[fontname="Courier New", fontsize=9];
+    df_n0[shape=ellipse, color="#90EE90", style=filled, label="add\nsum.0 + i.0"];
+    df_n1[shape=ellipse, color="#90EE90", style=filled, label="sum.0"];
+    df_n2[shape=ellipse, color="#90EE90", style=filled, label="add.1\ni.0 + i32 1"];
+    df_n3[shape=ellipse, color="#90EE90", style=filled, label="i32 1"];
+    df_n4[shape=ellipse, color="#90EE90", style=filled, label="sum.phi\nphi (loop)"];
+    df_n5[shape=ellipse, color="#90EE90", style=filled, label="i.phi\nphi (loop)"];
+    df_n6[shape=ellipse, color="#90EE90", style=filled, label="lt\ni.phi < i32 10"];
+    df_n7[shape=ellipse, color="#90EE90", style=filled, label="i32 10"];
+    df_n8[shape=ellipse, color="#90EE90", style=filled, label="add.2\nsum.phi + i.phi"];
+    df_n9[shape=ellipse, color="#90EE90", style=filled, label="add.3\ni.phi + i32 1"];
+    df_n1 -> df_n0[style=dashed, color="#0000FF"];
+    df_n1 -> df_n0[style=dashed, color="#0000FF"];
+    df_n1 -> df_n2[style=dashed, color="#0000FF"];
+    df_n3 -> df_n2[style=dashed, color="#0000FF"];
+    df_n1 -> df_n4[label="from entry", style=dashed, color="#0000FF"];
+    df_n1 -> df_n5[label="from entry", style=dashed, color="#0000FF"];
+    df_n5 -> df_n6[style=dashed, color="#0000FF"];
+    df_n7 -> df_n6[style=dashed, color="#0000FF"];
+    df_n4 -> df_n8[style=dashed, color="#0000FF"];
+    df_n5 -> df_n8[style=dashed, color="#0000FF"];
+    df_n5 -> df_n9[style=dashed, color="#0000FF"];
+    df_n3 -> df_n9[style=dashed, color="#0000FF"];
+    df_n8 -> df_n4[label="from body", style=dashed, color="#0000FF"];
+    df_n9 -> df_n5[label="from body", style=dashed, color="#0000FF"];
+}

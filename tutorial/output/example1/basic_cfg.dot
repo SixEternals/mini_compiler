@@ -1,0 +1,14 @@
+digraph basic_cfg {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=box style="rounded,filled"]
+	bb0 [label="bb0\n  %pb = alloc \n  store %a, %pb\n  %v0 = cmp_gt %a, %10\n  br %v0, %bb1, %bb2" fillcolor="#90EE90"]
+	bb0 -> bb1 [label=T color=black style=solid]
+	bb0 -> bb2 [label=F color=black style=solid]
+	bb1 [label="bb1\n  %v1 = load %pb\n  %v2 = add %v1, %a\n  store %v2, %pb\n  br %bb3" fillcolor="#87CEEB"]
+	bb1 -> bb3 [color=black style=solid]
+	bb3 [label="bb3\n  %v5 = load %pb\n  ret %v5" fillcolor="#FFB6C1"]
+	bb2 [label="bb2\n  %v3 = load %pb\n  %v4 = mul %v3, %a\n  store %v4, %pb\n  br %bb3" fillcolor="#87CEEB"]
+	bb2 -> bb3 [color=black style=solid]
+}

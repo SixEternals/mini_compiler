@@ -1,0 +1,171 @@
+[2026-02-01 15:38:30.922] [info] [thread 333142] [clice.cc:101] argv[0] = /home/pama/clice/bin/clice
+[2026-02-01 15:38:30.922] [info] [thread 333142] [clice.cc:101] argv[1] = --mode=pipe
+[2026-02-01 15:38:30.923] [info] [thread 333142] [clice.cc:115] Server starts listening on stdin/stdout
+[2026-02-01 15:38:30.923] [info] [thread 333142] [Server.cpp:164] <-- Handling request: initialize(0)
+[2026-02-01 15:38:30.923] [info] [thread 333142] [Lifecycle.cpp:6] Initialize from client: Trae CN, version: 1.104.3
+[2026-02-01 15:38:30.923] [warning] [thread 333142] [Lifecycle.cpp:27] Fail to load config, because: Config file doesn't exist!
+[2026-02-01 15:38:30.924] [info] [thread 333142] [Lifecycle.cpp:28] Use default config: {
+    "project": {
+        "cache_dir": "/home/pama/code/only_test/.clice/cache",
+        "clang_tidy": false,
+        "compile_commands_dirs": [
+            "/home/pama/code/only_test/build"
+        ],
+        "index_dir": "/home/pama/code/only_test/.clice/index",
+        "logging_dir": "/home/pama/code/only_test/.clice/logging",
+        "max_active_file": 8,
+        "root": true
+    },
+    "rules": [],
+    "workspace": "/home/pama/code/only_test"
+}
+[2026-02-01 15:38:30.924] [error] [thread 333142] [Command.cpp:576] Failed to read compilation database from /home/pama/code/only_test/build/compile_commands.json. Reason: No such file or directory
+[2026-02-01 15:38:30.925] [warning] [thread 333142] [Document.cpp:16] Fail to load cache info, because: No such file or directory
+[2026-02-01 15:38:30.925] [info] [thread 333142] [Server.cpp:171] --> Handled request: initialize(0) 2ms
+[2026-02-01 15:38:30.940] [info] [thread 333142] [Server.cpp:174] <-- Handling notification: initialized
+[2026-02-01 15:38:30.940] [info] [thread 333142] [Indexer.cpp:113] Fail to load project index form /home/pama/code/only_test/.clice/index/project.idx
+[2026-02-01 15:38:30.940] [info] [thread 333142] [Server.cpp:181] --> Handled notification: initialized 0ms
+[2026-02-01 15:38:42.152] [info] [thread 333142] [Server.cpp:174] <-- Handling notification: textDocument/didOpen
+[2026-02-01 15:38:42.152] [info] [thread 333142] [Server.cpp:181] --> Handled notification: textDocument/didOpen 0ms
+[2026-02-01 15:38:42.153] [info] [thread 333142] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-df6351.cpp]
+[2026-02-01 15:38:43.054] [info] [thread 333142] [Document.cpp:206] Start building PCH for /home/pama/code/only_test/tests/mycode.cpp, command: [ /usr/lib/llvm-14/bin/clang -cc1 -triple x86_64-pc-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name mycode.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -mllvm -treat-scalable-fixed-error-as-warning -debugger-tuning=gdb -fcoverage-compilation-dir=/home/pama/code/only_test -resource-dir /home/pama/clice/lib/clang/21 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /home/pama/clice/lib/clang/21/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -std=c++20 -fdeprecated-macro -fdebug-compilation-dir=/home/pama/code/only_test -ferror-limit 19 -fgnuc-version=4.2.1 -fno-implicit-modules -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c++ /home/pama/code/only_test/tests/mycode.cpp]
+[2026-02-01 15:38:43.055] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(1)
+[2026-02-01 15:38:43.059] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(2)
+[2026-02-01 15:38:43.094] [info] [thread 333142] [Document.cpp:234] Building PCH successfully for /home/pama/code/only_test/tests/mycode.cpp
+[2026-02-01 15:38:43.095] [info] [thread 333142] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-75ef58.cpp]
+[2026-02-01 15:38:43.300] [info] [thread 333142] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/mycode.cpp
+[2026-02-01 15:38:43.304] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(1) 249ms
+[2026-02-01 15:38:43.305] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(2) 245ms
+[2026-02-01 15:38:44.531] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/documentLink(3)
+[2026-02-01 15:38:44.531] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/documentLink(3) 0ms
+[2026-02-01 15:39:27.127] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(4)
+[2026-02-01 15:39:27.129] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/foldingRange(4) 1ms
+[2026-02-01 15:39:27.207] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 15:39:27.271] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(5)
+[2026-02-01 15:39:27.272] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(6)
+[2026-02-01 15:39:27.274] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(5) 2ms
+[2026-02-01 15:39:27.275] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/inlayHint(6) 2ms
+[2026-02-01 15:39:27.311] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(7)
+[2026-02-01 15:39:27.311] [info] [thread 333142] [Server.cpp:174] <-- Handling notification: textDocument/didSave
+[2026-02-01 15:39:27.311] [info] [thread 333142] [Server.cpp:181] --> Handled notification: textDocument/didSave 0ms
+[2026-02-01 15:39:27.311] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/foldingRange(7) 0ms
+[2026-02-01 15:39:27.469] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 15:39:27.578] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 15:39:27.910] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 15:39:27.910] [info] [thread 333142] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-01 15:39:27.911] [info] [thread 333142] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-01 15:39:27.911] [info] [thread 333142] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-45c96c.cpp]
+[2026-02-01 15:39:28.023] [info] [thread 333142] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/mycode.cpp
+[2026-02-01 15:39:28.023] [info] [thread 333142] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-e73d56.cpp]
+[2026-02-01 15:39:28.116] [info] [thread 333142] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/mycode.cpp
+[2026-02-01 15:39:28.284] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/definition(8)
+[2026-02-01 15:39:28.285] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/definition(8) 0ms
+[2026-02-01 15:39:28.564] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(9)
+[2026-02-01 15:39:28.564] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/foldingRange(9) 0ms
+[2026-02-01 15:39:29.531] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(10)
+[2026-02-01 15:39:29.531] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(10) 0ms
+[2026-02-01 15:40:32.863] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(11)
+[2026-02-01 15:40:32.864] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/inlayHint(11) 0ms
+[2026-02-01 15:41:39.618] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 15:45:28.435] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(12)
+[2026-02-01 15:45:28.435] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(13)
+[2026-02-01 15:45:28.435] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/inlayHint(12) 0ms
+[2026-02-01 15:45:28.436] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(13) 0ms
+[2026-02-01 15:46:39.769] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(14)
+[2026-02-01 15:46:39.769] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(14) 0ms
+[2026-02-01 15:51:39.573] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/documentLink(15)
+[2026-02-01 15:51:39.576] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/documentLink(15) 2ms
+[2026-02-01 15:56:39.768] [info] [thread 333142] [Server.cpp:164] <-- Handling request: textDocument/references(16)
+[2026-02-01 15:56:39.768] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 15:56:39.768] [info] [thread 333142] [Server.cpp:171] --> Handled request: textDocument/references(16) 0ms
+[2026-02-01 16:01:39.636] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 16:06:39.995] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-01 16:11:39.895] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:11:39.895] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:16:39.942] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:21:39.842] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:26:40.033] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:31:39.889] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:36:39.981] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:41:40.257] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:41:40.258] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:46:40.188] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:51:40.058] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 16:56:40.376] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:01:40.238] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:06:40.382] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:11:40.248] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:16:40.558] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:21:40.349] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:25:43.618] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:26:40.429] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:31:40.370] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:36:40.627] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:41:40.509] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:46:40.648] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:51:39.441] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:56:39.587] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 17:56:39.587] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:01:39.333] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:06:39.602] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:11:39.529] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:16:39.904] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:21:39.419] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:26:39.839] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:28:17.552] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:28:17.552] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:31:39.725] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:36:39.790] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:41:40.432] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:46:40.756] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:51:39.476] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:51:39.476] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:52:41.531] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:52:41.688] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 18:56:39.717] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:01:39.720] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:06:39.730] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:11:39.652] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:16:39.953] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:21:39.899] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:26:39.897] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:31:39.793] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:32:48.977] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:32:54.379] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:33:26.880] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:33:27.944] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:36:39.945] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:41:40.024] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:46:40.217] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:51:40.310] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:55:37.153] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 19:56:40.087] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:01:40.650] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:06:40.534] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:11:41.135] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:16:40.749] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:21:40.952] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:26:40.763] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:31:40.943] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:36:39.499] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:41:40.115] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:46:39.756] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:51:39.863] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 20:56:40.194] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:01:40.420] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:06:40.464] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:11:40.592] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:16:40.650] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:21:40.804] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:25:08.021] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:25:15.351] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:25:25.326] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:25:37.538] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:26:40.872] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:31:41.112] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:36:39.832] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:41:40.019] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:46:39.805] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:51:41.705] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 21:56:40.150] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace
+[2026-02-01 22:01:40.386] [info] [thread 333142] [Server.cpp:156] Ignore unhandled method: $/setTrace

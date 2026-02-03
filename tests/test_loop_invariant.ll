@@ -7,14 +7,22 @@ declare i32 @"printf"(i8* %".1", ...)
 define i32 @"main"()
 {
 entry:
-  br label %"while_test"
-while_test:
-  br i32 1, label %"while_body", label %"while_exit"
+  br label %"while_cond"
+while_cond:
+  %"sum.phi" = phi  i32 [0, %"entry"], [%"sum.2", %"while_body"]
+  %"i.phi" = phi  i32 [0, %"entry"], [%"i.2", %"while_body"]
+  %"lt" = icmp slt i32 %"i.phi", 50
+  br i1 %"lt", label %"while_body", label %"while_exit"
 while_body:
-  %"mul" = mul i32 1, 360
-  %"sum.2" = add i32 0, %"mul"
-  %"i.2" = add i32 1, 1
-  br label %"while_test"
+  %"add.4" = add i32 10, 20
+  %"add.5" = add i32 5, 7
+  %"mul.2" = mul i32 %"add.4", %"add.5"
+  %"mul.3" = mul i32 %"i.phi", %"mul.2"
+  %"sum.2" = add i32 %"sum.phi", %"mul.3"
+  %"i.2" = add i32 %"i.phi", 1
+  br label %"while_cond"
 while_exit:
-  ret i32 0
+  %"sum.final" = phi  i32 [%"sum.phi", %"while_cond"]
+  %"i.final" = phi  i32 [%"i.phi", %"while_cond"]
+  ret i32 %"sum.final"
 }

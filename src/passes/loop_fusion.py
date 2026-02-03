@@ -105,11 +105,10 @@ class LoopFusionVisitor:
                                 # 创建新的循环
                                 new_loop = WhileStatement(stmt1.condition, new_body)
                                 
-                                # 替换原来的三个语句（循环1 + 赋值 + 循环2）为融合后的循环
-                                # 保留中间的赋值语句，因为它会重新初始化循环变量
-                                # 然后执行新的循环
-                                node.statements[i] = new_loop
-                                del node.statements[i + 2]
+                                # 这里不应该融合这两个循环，因为它们之间有循环变量的重新初始化
+                                # 这是两个独立的循环，不满足融合条件
+                                # 所以我们不进行融合，直接处理下一个语句
+                                pass
                                 
                                 # 继续检查下一个语句
                                 continue

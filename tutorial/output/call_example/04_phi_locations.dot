@@ -1,0 +1,7 @@
+digraph "04_phi_locations" {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=record style="rounded,filled"]
+	bb0 [label="bb0\n  %b_1 = const \n  %b_1 = const \n  %v1 = call @called_func(%v0)\n  %b_2 = const \n  %b_2 = const \n  ret %v2" fillcolor="#90EE90"]
+}

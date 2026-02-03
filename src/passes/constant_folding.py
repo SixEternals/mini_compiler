@@ -53,8 +53,14 @@ class ConstantFoldingVisitor:
     
     # 访问while语句节点
     def visit_while_statement(self, node):
+        # 处理条件表达式
         node.condition = node.condition.accept(self)
-        node.body = node.body.accept(self)
+        
+        # 循环体内的表达式不进行常量折叠
+        # 因为循环变量的值会在每次迭代中变化
+        # 所以我们不调用node.body.accept(self)
+        # 直接返回node.body
+        
         return node
     
     # 访问return语句节点

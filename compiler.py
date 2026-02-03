@@ -4,14 +4,17 @@ import sys
 import argparse
 from src.frontend.parser.ast_builder import parse_file
 from src.passes.base_pass import PassManager
-from src.passes.constant_folding import ConstantFoldingPass
 from src.passes.constant_propagation import ConstantPropagationPass
+from src.passes.constant_folding import ConstantFoldingPass
 from src.passes.dead_code_elimination import DeadCodeEliminationPass
+from src.passes.common_subexpression_elimination import CommonSubexpressionEliminationPass
 from src.passes.global_value_numbering import GlobalValueNumberingPass
 from src.passes.loop_fusion import LoopFusionPass
 from src.passes.loop_invariant_code_motion import LoopInvariantCodeMotionPass
 from src.passes.loop_unrolling import LoopUnrollingPass
-from src.backend.llvm.llvm_code_generator_ssa import LLVMCodeGeneratorSSA as LLVMCodeGenerator
+from src.backend.llvm.llvm_code_generator import LLVMCodeGenerator
+from src.backend.llvm.llvm_code_generator_ssa import LLVMCodeGeneratorSSA
+from src.backend.llvm.llvm_code_generator_ssa_improved import LLVMCodeGeneratorSSAImproved
 
 # 分析系统导入
 from src.analysis.base_analysis import AnalysisManager
@@ -28,6 +31,8 @@ def main():
     parser.add_argument('-o', '--output', help='Output LLVM IR file path', default=None)
     parser.add_argument('-O0', action='store_true', help='Disable all optimizations')
     parser.add_argument('-O1', action='store_true', help='Enable basic optimizations (default)')
+    parser.add_argument('-O2', action='store_true', help='Enable more optimizations')
+    parser.add_argument('-O3', action='store_true', help='Enable all optimizations')
     
     # 分析系统选项
     parser.add_argument('--analyze', action='store_true', help='Run code analysis')
@@ -43,11 +48,13 @@ def main():
     args = parser.parse_args()
     
     # 确定输出文件路径
+    # 获取输入文件路径
+    input_file = args.input_file
+    
     if args.output:
         output_file = args.output
     else:
         # 默认输出文件名为输入文件名（去掉扩展名）.ll
-        input_file = args.input_file
         if '.' in input_file:
             output_file = input_file.rsplit('.', 1)[0] + '.ll'
         else:
@@ -71,14 +78,27 @@ def main():
             # 添加优化Passes
             # O1是默认优化级别
             if args.O1 or not args.O0:
-                # 先执行循环融合，再执行其他优化
-                pass_manager.add_pass(LoopFusionPass())
-                pass_manager.add_pass(LoopInvariantCodeMotionPass())
-                pass_manager.add_pass(LoopUnrollingPass(unroll_factor=2))
+                # 调整优化Pass顺序：CSE在常量折叠之前运行
                 pass_manager.add_pass(ConstantPropagationPass())
+                pass_manager.add_pass(CommonSubexpressionEliminationPass())
                 pass_manager.add_pass(ConstantFoldingPass())
-                pass_manager.add_pass(GlobalValueNumberingPass())
                 pass_manager.add_pass(DeadCodeEliminationPass())
+            
+            # O2优化级别：添加更多优化
+            if args.O2:
+                print("Enabling O2 optimizations...")
+                # 添加全局值编号优化
+                pass_manager.add_pass(GlobalValueNumberingPass())
+            
+            # O3优化级别：添加所有优化
+            if args.O3:
+                print("Enabling O3 optimizations...")
+                # 添加全局值编号优化
+                pass_manager.add_pass(GlobalValueNumberingPass())
+                # 添加循环优化
+                pass_manager.add_pass(LoopInvariantCodeMotionPass())
+                pass_manager.add_pass(LoopUnrollingPass())
+                pass_manager.add_pass(LoopFusionPass())
             
             # 运行Passes
             ast = pass_manager.run_passes(ast)
@@ -147,14 +167,45 @@ def main():
         
         # 3. 生成LLVM IR
         print("Phase 3: Generating LLVM IR...")
-        code_generator = LLVMCodeGenerator()
+        
+        # 选择代码生成器
+        if args.O0:
+            # O0级别使用基于内存的代码生成器（不进行SSA转换）
+            code_generator = LLVMCodeGenerator()
+        else:
+            # O1级别使用SSA代码生成器
+            code_generator = LLVMCodeGeneratorSSA()
+        
+        # 生成LLVM IR
         code_generator.generate(ast)
         
-        # 4. 写入输出文件
-        print("Phase 4: Writing output file...")
+        # 4. 运行LLVM IR级别优化
+        if not args.O0:
+            print("Phase 4: Running LLVM IR optimizations...")
+            # 新的SSA实现已经直接生成SSA形式的IR，不需要再运行Mem2RegPass
+            # 这里可以添加其他LLVM IR级别的优化
+        
+        # 5. 写入输出文件
+        print("Phase 5: Writing output file...")
         ir_content = code_generator.get_ir()
         with open(output_file, 'w') as f:
             f.write(ir_content)
+        
+        # 如果使用SSA代码生成器，生成分离的CFG和数据流图DOT文件
+        if hasattr(code_generator, 'generate_cfg_dot') and hasattr(code_generator, 'generate_dataflow_dot'):
+            import os
+            # 获取输入文件的基本名称（不包括路径和扩展名）
+            base_name = os.path.splitext(os.path.basename(input_file))[0]
+            
+            # 生成控制流图(CFG) DOT文件
+            cfg_dot_filename = os.path.join(os.path.dirname(output_file), f"{base_name}_CFG.dot")
+            code_generator.generate_cfg_dot(cfg_dot_filename)
+            print(f"Generated CFG DOT file: {cfg_dot_filename}")
+            
+            # 生成数据流图(Dataflow) DOT文件
+            dataflow_dot_filename = os.path.join(os.path.dirname(output_file), f"{base_name}_DATAFLOW.dot")
+            code_generator.generate_dataflow_dot(dataflow_dot_filename)
+            print(f"Generated Dataflow DOT file: {dataflow_dot_filename}")
         
         # 如果指定了--print参数，打印LLVM IR内容
         if args.print:
