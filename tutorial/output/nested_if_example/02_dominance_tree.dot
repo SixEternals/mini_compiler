@@ -1,0 +1,7 @@
+digraph "02_dominance_tree" {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=ellipse style=filled]
+	bb0 [label=bb0 fillcolor="#87CEEB"]
+}

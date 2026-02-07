@@ -1,0 +1,14 @@
+digraph cfg {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=record style="rounded,filled"]
+	bb0 [label=<B>bb0</B>|  %b_1 = const |  %v0 = cmp_gt %a, %10|  <FONT COLOR="blue">br %v0, %bb1, %bb2</FONT> fillcolor="#90EE90"]
+	bb0 -> bb1 [label=T color=black style=solid]
+	bb0 -> bb2 [label=F color=black style=solid]
+	bb1 [label="<B>bb1</B>|  %b_1 = const |  %v2 = add %v1, %a|  %b_2 = const |  br %bb3" fillcolor="#87CEEB"]
+	bb1 -> bb3 [color=black style=solid]
+	bb3 [label=<B>bb3</B>|  <FONT COLOR="gold">%b_4 = phi([%b_4, %bb1], [%b_4, %bb2])</FONT>|  <FONT COLOR="gold">%b_4 = phi([%b_4, %bb1], [%b_4, %bb2])</FONT>|  %b_4 = const |  <FONT COLOR="red">ret %v5</FONT> fillcolor="#FFB6C1"]
+	bb2 [label="<B>bb2</B>|  %b_1 = const |  %v4 = mul %v3, %a|  %b_3 = const |  br %bb3" fillcolor="#87CEEB"]
+	bb2 -> bb3 [color=black style=solid]
+}

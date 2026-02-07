@@ -1,0 +1,28 @@
+digraph CFG {
+    rankdir=TB;
+    node[fontname="Courier New", fontsize=10];
+    edge[fontname="Courier New", fontsize=9];
+    cfg_n0[shape=rect, color="#ADD8E6", style=filled, label="entry"];
+    cfg_n1[shape=rect, color="#ADD8E6", style=filled, label="while_cond"];
+    cfg_n2[shape=rect, color="#ADD8E6", style=filled, label="temp_while_body"];
+    cfg_n3[shape=rect, color="#ADD8E6", style=filled, label="then"];
+    cfg_n4[shape=rect, color="#ADD8E6", style=filled, label="else"];
+    cfg_n5[shape=rect, color="#ADD8E6", style=filled, label="if_cont"];
+    cfg_n6[shape=rect, color="#ADD8E6", style=filled, label="while_body"];
+    cfg_n7[shape=rect, color="#ADD8E6", style=filled, label="while_exit"];
+    cfg_n8[shape=rect, color="#ADD8E6", style=filled, label="then.1"];
+    cfg_n9[shape=rect, color="#ADD8E6", style=filled, label="else.1"];
+    cfg_n10[shape=rect, color="#ADD8E6", style=filled, label="if_cont.1"];
+    cfg_n0 -> cfg_n1[style=solid, color="#FF0000"];
+    cfg_n2 -> cfg_n3[label="T", style=solid, color="#FF0000"];
+    cfg_n2 -> cfg_n4[label="F", style=solid, color="#FF0000"];
+    cfg_n3 -> cfg_n5[style=solid, color="#FF0000"];
+    cfg_n4 -> cfg_n5[style=solid, color="#FF0000"];
+    cfg_n1 -> cfg_n6[label="T", style=solid, color="#FF0000"];
+    cfg_n1 -> cfg_n7[label="F", style=solid, color="#FF0000"];
+    cfg_n6 -> cfg_n8[label="T", style=solid, color="#FF0000"];
+    cfg_n6 -> cfg_n9[label="F", style=solid, color="#FF0000"];
+    cfg_n8 -> cfg_n10[style=solid, color="#FF0000"];
+    cfg_n9 -> cfg_n10[style=solid, color="#FF0000"];
+    cfg_n6 -> cfg_n1[style=solid, color="#FF0000"];
+}

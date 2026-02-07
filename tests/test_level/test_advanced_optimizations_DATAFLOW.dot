@@ -1,0 +1,17 @@
+digraph SSA {
+    rankdir=TB;
+    node[fontname="Courier New", fontsize=10];
+    edge[fontname="Courier New", fontsize=9];
+    df_n0[shape=ellipse, color="#90EE90", style=filled, label="x\nparam 0"];
+    df_n1[shape=ellipse, color="#90EE90", style=filled, label="add\ni32 7 + i32 2"];
+    df_n2[shape=ellipse, color="#90EE90", style=filled, label="i32 7"];
+    df_n3[shape=ellipse, color="#90EE90", style=filled, label="i32 2"];
+    df_n4[shape=ellipse, color="#90EE90", style=filled, label="add.1\nx + i32 7"];
+    df_n5[shape=ellipse, color="#90EE90", style=filled, label="mul\ne.0 * i32 2"];
+    df_n2 -> df_n1[style=dashed, color="#0000FF"];
+    df_n3 -> df_n1[style=dashed, color="#0000FF"];
+    df_n0 -> df_n4[style=dashed, color="#0000FF"];
+    df_n2 -> df_n4[style=dashed, color="#0000FF"];
+    df_n4 -> df_n5[style=dashed, color="#0000FF"];
+    df_n3 -> df_n5[style=dashed, color="#0000FF"];
+}

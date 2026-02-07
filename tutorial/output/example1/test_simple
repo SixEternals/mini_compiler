@@ -1,0 +1,5 @@
+digraph test {
+	graph [rankdir=TB]
+	node [margin=0.1 shape=record style="rounded,filled"]
+	bb0 [label="<B>bb0</B>|  %pb = alloc |  store %a, %pb" fillcolor="#90EE90"]
+}

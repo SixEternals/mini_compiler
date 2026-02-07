@@ -115,10 +115,8 @@ class ConstantPropagationVisitor:
         # 2. 保存当前常量值映射
         old_constant_values = self.constant_values.copy()
         
-        # 3. 移除循环变量的常量映射（循环变量不是常量）
-        for var in loop_vars:
-            if var in self.constant_values:
-                del self.constant_values[var]
+        # 3. 移除所有变量的常量映射，因为循环内部可能修改任何变量
+        self.constant_values = {}
         
         # 4. 处理条件表达式
         node.condition = node.condition.accept(self)
@@ -126,8 +124,10 @@ class ConstantPropagationVisitor:
         # 5. 处理循环体
         node.body = node.body.accept(self)
         
-        # 6. 恢复旧的常量值映射
-        self.constant_values = old_constant_values
+        # 6. 循环结束后，所有变量都不应再被视为常量
+        # 因此不恢复旧的常量值映射
+        # self.constant_values = old_constant_values
+        
         return node
     
     # 辅助方法：找出循环变量

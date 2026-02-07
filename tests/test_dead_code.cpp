@@ -1,25 +1,40 @@
 int main() {
-    int a = 10;
-    int b = 20;
+    int a = 10;  // 未使用的变量
+    int b = 20;  // 未使用的变量
+    int c = 30;  // 使用的变量
     
-    // 条件永远为假的if语句 - 应该被完全移除
-    if (a > b + 100) {
-        int c = 30;
-        a = c;
-    }
+    // 无用的赋值
+    a = b + c;  // a未使用
     
-    // 条件永远为真的if语句 - 应该只保留then分支
-    if (a < b) {
-        int d = 40;
-        b = d;
+    // return之后的代码
+    return c;
+    
+    // 以下代码都是死代码
+    int d = 40;
+    printf("Dead code!");
+    
+    return 0;
+}
+
+int test_if_constant() {
+    // 条件为真的if语句
+    if (1) {
+        int x = 10;
+        return x;
     } else {
-        int e = 50;
-        b = e;
+        // 这个分支永远不会执行
+        int y = 20;
+        return y;
+    }
+}
+
+int test_if_false() {
+    // 条件为假的if语句
+    if (0) {
+        // 这个分支永远不会执行
+        int z = 30;
+        return z;
     }
     
-    // return语句之后的代码 - 应该被移除
-    return a + b;
-    
-    int f = 60;
-    b = f;
+    return 40;
 }

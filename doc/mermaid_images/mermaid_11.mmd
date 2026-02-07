@@ -1,0 +1,7 @@
+flowchart TD
+    A[entry] --> B{cond}
+    B -- true --> C[then]
+    B -- false --> D[else]
+    C --> E[merge]
+    D --> E[merge]
+    E --> F[Phi 合并]

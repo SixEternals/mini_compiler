@@ -1,0 +1,14 @@
+digraph "06_variable_versions" {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=record style="rounded,filled"]
+	bb0 [label="bb0\n  %x_1 = const \n  %y_2 = const \n  %v0 = cmp_gt %a, %b\n  br %v0, %bb1, %bb2" fillcolor="#90EE90"]
+	bb0 -> bb1 [label=T color=black style=solid]
+	bb0 -> bb2 [label=F color=black style=solid]
+	bb1 [label="bb1\n  %x_1 = const \n  %v2 = add %v1, %1\n  %x_3 = const \n  %y_2 = const \n  %v4 = add %v3, %2\n  %y_4 = const \n  br %bb3" fillcolor="#87CEEB"]
+	bb1 -> bb3 [color=black style=solid]
+	bb3 [label="bb3\n  %x_8 = phi([%x_9, bb1], [%x_9, bb2])\n  %y_7 = phi([%y_7, bb1], [%y_7, bb2])\n  %y_7 = phi([%y_7, bb1], [%y_7, bb2])\n  %x_8 = phi([%x_9, bb1], [%x_9, bb2])\n  %x_8 = const \n  %y_7 = const \n  %v11 = add %v9, %v10\n  %x_9 = const \n  %x_9 = const \n  ret %v12" fillcolor="#FFB6C1"]
+	bb2 [label="bb2\n  %x_1 = const \n  %v6 = mul %v5, %2\n  %x_5 = const \n  %y_2 = const \n  %v8 = mul %v7, %3\n  %y_6 = const \n  br %bb3" fillcolor="#87CEEB"]
+	bb2 -> bb3 [color=black style=solid]
+}

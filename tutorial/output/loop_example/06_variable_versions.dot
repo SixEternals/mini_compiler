@@ -1,0 +1,14 @@
+digraph "06_variable_versions" {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=record style="rounded,filled"]
+	bb0 [label="bb0\n  %i_1 = const \n  %sum_2 = const \n  br %bb1" fillcolor="#90EE90"]
+	bb0 -> bb1 [color=black style=solid]
+	bb1 [label="bb1\n  %i_4 = phi([%i_4, bb0], [%i_6, bb2])\n  %sum_3 = phi([%sum_3, bb0], [%sum_5, bb2])\n  %sum_3 = phi([%sum_3, bb0], [%sum_5, bb2])\n  %i_4 = phi([%i_4, bb0], [%i_6, bb2])\n  %i_4 = const \n  %v1 = cmp_lt %v0, %n\n  br %v1, %bb2, %bb3" fillcolor="#87CEEB"]
+	bb1 -> bb2 [label=T color=black style=solid]
+	bb1 -> bb3 [label=F color=black style=solid]
+	bb2 [label="bb2\n  %i_1 = const \n  %sum_2 = const \n  %v4 = add %v3, %v2\n  %sum_5 = const \n  %i_1 = const \n  %v6 = add %v5, %1\n  %i_6 = const \n  br %bb1" fillcolor="#87CEEB"]
+	bb2 -> bb1 [color=black style=solid]
+	bb3 [label="bb3\n  %sum_2 = const \n  ret %v7" fillcolor="#FFB6C1"]
+}

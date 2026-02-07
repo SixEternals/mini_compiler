@@ -1,0 +1,35 @@
+classDiagram
+    class ASTNode
+    class Program
+    class Function
+    class Param
+    class Block
+    class Declaration
+    class Assignment
+    class IfStatement
+    class WhileStatement
+    class ReturnStatement   
+    class Expression
+    class BinaryExpr
+    class UnaryExpr
+    class Identifier
+    class Literal
+    class StringLiteral
+    class FunctionCall
+
+    ASTNode <|-- Program
+    ASTNode <|-- Function
+    ASTNode <|-- Param
+    ASTNode <|-- Block
+    ASTNode <|-- Declaration
+    ASTNode <|-- Assignment
+    ASTNode <|-- IfStatement
+    ASTNode <|-- WhileStatement
+    ASTNode <|-- ReturnStatement
+    ASTNode <|-- Expression
+    Expression <|-- BinaryExpr
+    Expression <|-- UnaryExpr
+    Expression <|-- Identifier
+    Expression <|-- Literal
+    Expression <|-- StringLiteral
+    Expression <|-- FunctionCall

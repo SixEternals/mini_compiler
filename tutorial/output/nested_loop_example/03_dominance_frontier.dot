@@ -1,0 +1,15 @@
+digraph "03_dominance_frontier" {
+	graph [rankdir=TB]
+	node [fontname=Arial fontsize=10 margin=0.2 shape=box style="rounded,filled"]
+	edge [arrowsize=0.8 fontname=Arial fontsize=9]
+	node [margin=0.1 shape=ellipse style=filled]
+	bb0 [label=bb0 fillcolor="#87CEEB"]
+	bb1 [label=bb1 fillcolor="#87CEEB"]
+	bb2 [label=bb2 fillcolor="#87CEEB"]
+	bb3 [label=bb3 fillcolor="#87CEEB"]
+	bb4 [label=bb4 fillcolor="#87CEEB"]
+	bb5 [label=bb5 fillcolor="#87CEEB"]
+	bb1 -> bb2 [label=DF color="#FF69B4" style=dashed]
+	bb3 -> bb2 [label=DF color="#FF69B4" style=dashed]
+	bb4 -> bb1 [label=DF color="#FF69B4" style=dashed]
+}

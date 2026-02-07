@@ -7,6 +7,9 @@ from src.frontend.ast.ast_nodes import *
 # AST构建器，使用Visitor模式
 class ASTBuilder(SysYVisitor):
     # 重写visit方法，直接调用相应的方法
+    # 此处ctx指的是tree，来自于    tree = parser.program()
+    # 这里的visit相当于是个分发器，所有节点访问都会经过这里
+    # child.accept(self)  # 这里会调用 visit()
     def visit(self, ctx):
         # 获取上下文类名
         ctx_class_name = type(ctx).__name__
@@ -18,7 +21,9 @@ class ASTBuilder(SysYVisitor):
             method_name = f'visit{rule_name}'
             
             if hasattr(self, method_name):
+                # getattr(self, method_name)：根据字符串 method_name 从当前 ASTBuilder 实例里取出对应的 visitXxx 方法
                 method = getattr(self, method_name)
+                # 调用取出的方法并传入当前语法树节点 ctx，完成该节点的 AST 构建
                 return method(ctx)
         
         # 如果没有对应的方法，调用默认的visitChildren方法

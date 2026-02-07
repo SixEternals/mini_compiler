@@ -1,0 +1,6 @@
+flowchart LR
+    A[AST] --> B{策略选择}
+    B -- 传统策略 --> C[生成内存形式 IR]
+    C --> D[mem2reg 转换]
+    D --> E[SSA 形式 IR]
+    B -- 直接生成 --> F[直接生成 SSA 形式 IR]

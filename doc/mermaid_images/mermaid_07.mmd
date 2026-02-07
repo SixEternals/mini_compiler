@@ -1,0 +1,10 @@
+flowchart LR
+    subgraph O1
+        A1[常量传播] --> A2[CSE] --> A3[常量折叠] --> A4[死代码消除]
+    end
+    subgraph O2
+        B1[常量传播] --> B2[CSE] --> B3[常量折叠] --> B4[死代码消除] --> B5[GVN]
+    end
+    subgraph O3
+        C1[常量传播] --> C2[CSE] --> C3[常量折叠] --> C4[死代码消除] --> C5[GVN] --> C6[LICM] --> C7[循环展开] --> C8[循环融合]
+    end

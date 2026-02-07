@@ -1,7 +1,6 @@
-// 测试循环中的变量版本管理
 int main() {
-    int sum = 0;
     int i = 0;
+    int sum = 0;
     
     while (i < 5) {
         sum = sum + i;

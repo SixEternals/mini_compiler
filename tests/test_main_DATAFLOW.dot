@@ -1,0 +1,10 @@
+digraph SSA {
+    rankdir=TB;
+    node[fontname="Courier New", fontsize=10];
+    edge[fontname="Courier New", fontsize=9];
+    df_n0[shape=ellipse, color="#90EE90", style=filled, label="a\nparam 0"];
+    df_n1[shape=ellipse, color="#90EE90", style=filled, label="b\nparam 1"];
+    df_n2[shape=ellipse, color="#90EE90", style=filled, label="add\na + b"];
+    df_n0 -> df_n2[style=dashed, color="#0000FF"];
+    df_n1 -> df_n2[style=dashed, color="#0000FF"];
+}

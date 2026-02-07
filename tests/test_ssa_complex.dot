@@ -1,0 +1,8 @@
+digraph SSA {
+    rankdir=TB;
+    node[fontname="Courier New", fontsize=10];
+    edge[fontname="Courier New", fontsize=9];
+    n0[shape=ellipse, color="#90EE90", style=filled, label="result.1\nresult = expr"];
+    n1[shape=rect, color="#ADD8E6", style=filled, label="entry"];
+    n1 -> n0[style=dashed, color="#E0FFFF"];
+}
