@@ -671,3 +671,214 @@ graph TB
 1. 将代码复制到 [Mermaid Live Editor](https://mermaid.live) 预览
 2. 选择效果最好的版本截图到PPT
 3. 如果需要调整细节（如文字大小、边框粗细），请告诉我
+
+
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': {
+    'primaryColor': '#000000',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#FFD700',
+    'lineColor': '#FFD700',
+    'edgeLabelBackground': '#000000',
+    'fontFamily': 'Arial, sans-serif'
+}}}%%
+graph TB
+    %% 核心AST节点层次结构
+    Program["Program<br/>程序入口"] --> Function["Function<br/>函数定义"]
+    
+    Function --> Block["Block<br/>代码块"]
+    
+    Block --> Declare["Declare<br/>变量声明"]
+    Block --> BinaryExpr["BinaryExpr<br/>表达式"]
+    
+    BinaryExpr --> Ident["Ident<br/>标识符"]
+    BinaryExpr --> Literal["Literal<br/>字面量"]
+    
+    %% 添加Function的组成部分（用于展示参数）
+    Function --> Param["Param<br/>参数"]
+    
+    %% 样式定义
+    %% 程序结构节点（深金色边框）
+    style Program fill:#000000,stroke:#FFD700,stroke-width:3px,color:#FFD700
+    style Function fill:#1a1a1a,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    %% 语句/声明节点
+    style Block fill:#222222,stroke:#FFD700,stroke-width:1.5px,color:#ffffff
+    style Declare fill:#222222,stroke:#FFD700,stroke-width:1.5px,color:#ffffff
+    style Param fill:#222222,stroke:#FFD700,stroke-width:1.5px,color:#ffffff
+    
+    %% 表达式节点（稍深背景）
+    style BinaryExpr fill:#2a2a2a,stroke:#FFD700,stroke-width:1.5px,color:#ffffff
+    
+    %% 基本元素节点（最深背景）
+    style Ident fill:#333333,stroke:#FFD700,stroke-width:1px,color:#ffffff
+    style Literal fill:#333333,stroke:#FFD700,stroke-width:1px,color:#ffffff
+    
+    %% 添加说明文本
+    subgraph "AST树形结构特点"
+        note1["1. 层次化结构<br/>2. 抽象语法表示<br/>3. 程序逻辑映射<br/>4. 编译器中间表示"]
+    end
+    
+    style note1 fill:#000000,stroke:#FFD700,stroke-width:1px,color:#FFD700
+```
+sadohasoidh
+saoidhao
+asdohaos
+
+
+
+
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': {
+    'primaryColor': '#000000',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#FFD700',
+    'lineColor': '#FFD700',
+    'edgeLabelBackground': '#000000',
+    'clusterBkg': '#111111',
+    'clusterBorder': '#FFD700',
+    'fontFamily': 'Arial, sans-serif'
+}}}%%
+graph TD
+    %% 主流程图
+    Start["开始"] --> Condition{"if (x > 0)"}
+    
+    Condition -->|true| ThenBlock["y₁ = 1<br/>真分支"]
+    Condition -->|false| ElseBlock["y₂ = 2<br/>假分支"]
+    
+    ThenBlock --> MergePoint["合并点"]
+    ElseBlock --> MergePoint
+    
+    MergePoint --> PhiNode["y₃ = φ(y₁, y₂)<br/>SSA φ函数"]
+    PhiNode --> End["结束"]
+    
+    %% 样式定义 - 确保所有文字为白色
+    style Start fill:#000000,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style Condition fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style ThenBlock fill:#113311,stroke:#00FF00,stroke-width:2px,color:#ffffff
+    style ElseBlock fill:#331111,stroke:#FF4444,stroke-width:2px,color:#ffffff
+    style MergePoint fill:#333333,stroke:#FFD700,stroke-width:3px,color:#ffffff
+    style PhiNode fill:#000000,stroke:#FFD700,stroke-width:4px,color:#FFD700
+    style End fill:#000000,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    %% 连线样式
+    linkStyle 0 stroke:#FFD700,stroke-width:2px
+    linkStyle 1 stroke:#00FF00,stroke-width:2px
+    linkStyle 2 stroke:#FF4444,stroke-width:2px
+    linkStyle 3,4 stroke:#FFD700,stroke-width:2px
+    linkStyle 5 stroke:#FFD700,stroke-width:3px
+```
+
+
+dataflow
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': {
+    'primaryColor': '#000000',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#FFD700',
+    'lineColor': '#FFD700',
+    'edgeLabelBackground': '#000000',
+    'clusterBkg': '#111111',
+    'clusterBorder': '#FFD700',
+    'fontFamily': 'Arial, sans-serif'
+}}}%%
+graph TD
+    %% For循环数据流
+    Start["开始"] --> SumInit["sum₀ = 0"]
+    
+    SumInit --> LoopEntry["循环入口"]
+    LoopEntry --> IInit["i₁ = 1"]
+    
+    IInit --> Condition{"i <= 5 ?"}
+    
+    Condition -->|是| SumUse["使用 sum, i"]
+    SumUse --> SumDef["sum' = sum + i"]
+    SumDef --> IDef["i' = i + 1"]
+    IDef -.-> Condition
+    
+    Condition -->|否| RetUse["使用 sum"]
+    RetUse --> Return["return sum"]
+    Return --> End["结束"]
+    
+    %% 样式定义
+    style Start fill:#000000,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style End fill:#000000,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    style SumInit fill:#000000,stroke:#00AAFF,stroke-width:3px,color:#ffffff
+    style IInit fill:#000000,stroke:#00AAFF,stroke-width:3px,color:#ffffff
+    style SumDef fill:#000000,stroke:#00AAFF,stroke-width:3px,color:#ffffff
+    style IDef fill:#000000,stroke:#00AAFF,stroke-width:3px,color:#ffffff
+    
+    style Condition fill:#333333,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    style SumUse fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style RetUse fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style Return fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    style LoopEntry fill:#444444,stroke:#FFD700,stroke-width:1px,color:#ffffff
+    
+    %% 连线样式
+    linkStyle 0 stroke:#FFD700,stroke-width:2px
+    linkStyle 1 stroke:#FFD700,stroke-width:2px
+    linkStyle 2 stroke:#FFD700,stroke-width:2px
+    linkStyle 3 stroke:#FFD700,stroke-width:2px
+    linkStyle 4 stroke:#00AAFF,stroke-width:2px
+    linkStyle 5 stroke:#00AAFF,stroke-width:2px
+    linkStyle 6 stroke:#00AAFF,stroke-width:2px
+    linkStyle 7 stroke:#FF4444,stroke-width:2px
+    linkStyle 8 stroke:#FFD700,stroke-width:2px
+    linkStyle 9 stroke:#FFD700,stroke-width:2px
+```
+
+CFG
+```mermaid
+%%{init: {'theme': 'dark', 'themeVariables': {
+    'primaryColor': '#000000',
+    'primaryTextColor': '#ffffff',
+    'primaryBorderColor': '#FFD700',
+    'lineColor': '#FFD700',
+    'edgeLabelBackground': '#000000',
+    'clusterBkg': '#111111',
+    'clusterBorder': '#FFD700',
+    'fontFamily': 'Arial, sans-serif'
+}}}%%
+graph TD
+    %% For循环CFG
+    Start["开始"] --> Init["sum = 0"]
+    Init --> ForInit["i = 1"]
+    
+    ForInit --> Condition{"i <= 5 ?"}
+    
+    Condition -->|是| LoopBody["sum = sum + i"]
+    LoopBody --> Update["i = i + 1"]
+    Update --> Condition
+    
+    Condition -->|否| AfterLoop["循环结束"]
+    AfterLoop --> Return["return sum"]
+    Return --> End["结束"]
+    
+    %% 样式定义
+    style Start fill:#000000,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style End fill:#000000,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    style Init fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style ForInit fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style AfterLoop fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    style Return fill:#222222,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    style Condition fill:#333333,stroke:#FFD700,stroke-width:2px,color:#ffffff
+    
+    style LoopBody fill:#113311,stroke:#00FF00,stroke-width:2px,color:#ffffff
+    style Update fill:#114411,stroke:#00FF00,stroke-width:2px,color:#ffffff
+    
+    %% 连线样式
+    linkStyle 0 stroke:#FFD700,stroke-width:2px
+    linkStyle 1 stroke:#FFD700,stroke-width:2px
+    linkStyle 2 stroke:#FFD700,stroke-width:2px
+    linkStyle 3 stroke:#00FF00,stroke-width:2px
+    linkStyle 4 stroke:#00FF00,stroke-width:2px
+    linkStyle 5 stroke:#FF00FF,stroke-width:2px,stroke-dasharray:5 5
+    linkStyle 6 stroke:#FF4444,stroke-width:2px
+    linkStyle 7 stroke:#FFD700,stroke-width:2px
+    linkStyle 8 stroke:#FFD700,stroke-width:2px
+```

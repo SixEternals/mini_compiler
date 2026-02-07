@@ -1,0 +1,396 @@
+[2026-02-03 20:16:24.268] [info] [thread 479117] [clice.cc:101] argv[0] = /home/pama/clice/bin/clice
+[2026-02-03 20:16:24.268] [info] [thread 479117] [clice.cc:101] argv[1] = --mode=pipe
+[2026-02-03 20:16:24.268] [info] [thread 479117] [clice.cc:115] Server starts listening on stdin/stdout
+[2026-02-03 20:16:24.279] [info] [thread 479117] [Server.cpp:164] <-- Handling request: initialize(0)
+[2026-02-03 20:16:24.279] [info] [thread 479117] [Lifecycle.cpp:6] Initialize from client: Trae CN, version: 1.104.3
+[2026-02-03 20:16:24.282] [warning] [thread 479117] [Lifecycle.cpp:27] Fail to load config, because: Config file doesn't exist!
+[2026-02-03 20:16:24.282] [info] [thread 479117] [Lifecycle.cpp:28] Use default config: {
+    "project": {
+        "cache_dir": "/home/pama/code/only_test/.clice/cache",
+        "clang_tidy": false,
+        "compile_commands_dirs": [
+            "/home/pama/code/only_test/build"
+        ],
+        "index_dir": "/home/pama/code/only_test/.clice/index",
+        "logging_dir": "/home/pama/code/only_test/.clice/logging",
+        "max_active_file": 8,
+        "root": true
+    },
+    "rules": [],
+    "workspace": "/home/pama/code/only_test"
+}
+[2026-02-03 20:16:24.283] [error] [thread 479117] [Command.cpp:576] Failed to read compilation database from /home/pama/code/only_test/build/compile_commands.json. Reason: No such file or directory
+[2026-02-03 20:16:24.283] [warning] [thread 479117] [Document.cpp:16] Fail to load cache info, because: No such file or directory
+[2026-02-03 20:16:24.284] [info] [thread 479117] [Server.cpp:171] --> Handled request: initialize(0) 4ms
+[2026-02-03 20:16:24.289] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: initialized
+[2026-02-03 20:16:24.289] [info] [thread 479117] [Indexer.cpp:113] Fail to load project index form /home/pama/code/only_test/.clice/index/project.idx
+[2026-02-03 20:16:24.289] [info] [thread 479117] [Server.cpp:181] --> Handled notification: initialized 0ms
+[2026-02-03 20:16:24.299] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didOpen
+[2026-02-03 20:16:24.300] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didOpen 0ms
+[2026-02-03 20:16:24.304] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-6657ea.cpp]
+[2026-02-03 20:16:25.121] [info] [thread 479117] [Document.cpp:206] Start building PCH for /home/pama/code/only_test/tests/test_cse.cpp, command: [ /usr/lib/llvm-14/bin/clang -cc1 -triple x86_64-pc-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name test_cse.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -mllvm -treat-scalable-fixed-error-as-warning -debugger-tuning=gdb -fcoverage-compilation-dir=/home/pama/code/only_test -resource-dir /home/pama/clice/lib/clang/21 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /home/pama/clice/lib/clang/21/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -std=c++20 -fdeprecated-macro -fdebug-compilation-dir=/home/pama/code/only_test -ferror-limit 19 -fgnuc-version=4.2.1 -fno-implicit-modules -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c++ /home/pama/code/only_test/tests/test_cse.cpp]
+[2026-02-03 20:16:25.122] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(1)
+[2026-02-03 20:16:25.186] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(2)
+[2026-02-03 20:16:25.186] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(3)
+[2026-02-03 20:16:25.186] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(4)
+[2026-02-03 20:16:25.186] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(5)
+[2026-02-03 20:16:25.203] [info] [thread 479117] [Document.cpp:234] Building PCH successfully for /home/pama/code/only_test/tests/test_cse.cpp
+[2026-02-03 20:16:25.203] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-04abdc.cpp]
+[2026-02-03 20:16:25.359] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(6)
+[2026-02-03 20:16:25.383] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_cse.cpp
+[2026-02-03 20:16:25.384] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(1) 262ms
+[2026-02-03 20:16:25.384] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(2) 198ms
+[2026-02-03 20:16:25.385] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(3) 199ms
+[2026-02-03 20:16:25.385] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(4) 199ms
+[2026-02-03 20:16:25.386] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(5) 199ms
+[2026-02-03 20:16:25.386] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(6) 27ms
+[2026-02-03 20:16:25.479] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:25.641] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:25.879] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:26.009] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(7)
+[2026-02-03 20:16:26.009] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(7) 0ms
+[2026-02-03 20:16:29.485] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(8)
+[2026-02-03 20:16:29.485] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:29.485] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(8) 0ms
+[2026-02-03 20:16:29.486] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(9)
+[2026-02-03 20:16:29.486] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(9) 0ms
+[2026-02-03 20:16:31.320] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(10)
+[2026-02-03 20:16:31.321] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(11)
+[2026-02-03 20:16:31.321] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(10) 0ms
+[2026-02-03 20:16:31.322] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(11) 1ms
+[2026-02-03 20:16:31.322] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/hover(12)
+[2026-02-03 20:16:31.323] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:31.323] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/hover(12) 0ms
+[2026-02-03 20:16:31.421] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(13)
+[2026-02-03 20:16:31.422] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:31.422] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(13) 0ms
+[2026-02-03 20:16:31.459] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:31.459] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:31.586] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:33.182] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didClose
+[2026-02-03 20:16:33.182] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didClose 0ms
+[2026-02-03 20:16:33.182] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didOpen
+[2026-02-03 20:16:33.182] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didOpen 0ms
+[2026-02-03 20:16:33.182] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-8d968e.cpp]
+[2026-02-03 20:16:33.273] [info] [thread 479117] [Document.cpp:206] Start building PCH for /home/pama/code/only_test/tests/test_loop_fusion_simple.cpp, command: [ /usr/lib/llvm-14/bin/clang -cc1 -triple x86_64-pc-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name test_loop_fusion_simple.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -mllvm -treat-scalable-fixed-error-as-warning -debugger-tuning=gdb -fcoverage-compilation-dir=/home/pama/code/only_test -resource-dir /home/pama/clice/lib/clang/21 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /home/pama/clice/lib/clang/21/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -std=c++20 -fdeprecated-macro -fdebug-compilation-dir=/home/pama/code/only_test -ferror-limit 19 -fgnuc-version=4.2.1 -fno-implicit-modules -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c++ /home/pama/code/only_test/tests/test_loop_fusion_simple.cpp]
+[2026-02-03 20:16:33.278] [info] [thread 479117] [Document.cpp:234] Building PCH successfully for /home/pama/code/only_test/tests/test_loop_fusion_simple.cpp
+[2026-02-03 20:16:33.278] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-2c5f88.cpp]
+[2026-02-03 20:16:33.367] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_simple.cpp
+[2026-02-03 20:16:34.352] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(14)
+[2026-02-03 20:16:34.353] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(14) 0ms
+[2026-02-03 20:16:39.258] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(15)
+[2026-02-03 20:16:39.258] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(16)
+[2026-02-03 20:16:39.258] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(15) 0ms
+[2026-02-03 20:16:39.258] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(16) 0ms
+[2026-02-03 20:16:39.289] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(17)
+[2026-02-03 20:16:39.289] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:39.289] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(17) 0ms
+[2026-02-03 20:16:39.315] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(18)
+[2026-02-03 20:16:39.315] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(19)
+[2026-02-03 20:16:39.316] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(18) 0ms
+[2026-02-03 20:16:39.316] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(19) 0ms
+[2026-02-03 20:16:39.465] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(20)
+[2026-02-03 20:16:39.465] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:39.465] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(20) 0ms
+[2026-02-03 20:16:39.508] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(21)
+[2026-02-03 20:16:39.508] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(21) 0ms
+[2026-02-03 20:16:39.610] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(22)
+[2026-02-03 20:16:39.610] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(22) 0ms
+[2026-02-03 20:16:48.581] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:48.582] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:48.582] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:48.582] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:48.582] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:48.615] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didOpen
+[2026-02-03 20:16:48.615] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didOpen 0ms
+[2026-02-03 20:16:48.616] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-bf83d0.cpp]
+[2026-02-03 20:16:48.716] [info] [thread 479117] [Document.cpp:206] Start building PCH for /home/pama/code/only_test/tests/test_loop_unrolling.cpp, command: [ /usr/lib/llvm-14/bin/clang -cc1 -triple x86_64-pc-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name test_loop_unrolling.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -mllvm -treat-scalable-fixed-error-as-warning -debugger-tuning=gdb -fcoverage-compilation-dir=/home/pama/code/only_test -resource-dir /home/pama/clice/lib/clang/21 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /home/pama/clice/lib/clang/21/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -std=c++20 -fdeprecated-macro -fdebug-compilation-dir=/home/pama/code/only_test -ferror-limit 19 -fgnuc-version=4.2.1 -fno-implicit-modules -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c++ /home/pama/code/only_test/tests/test_loop_unrolling.cpp]
+[2026-02-03 20:16:48.716] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(23)
+[2026-02-03 20:16:48.716] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(24)
+[2026-02-03 20:16:48.721] [info] [thread 479117] [Document.cpp:234] Building PCH successfully for /home/pama/code/only_test/tests/test_loop_unrolling.cpp
+[2026-02-03 20:16:48.721] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-29fa15.cpp]
+[2026-02-03 20:16:48.813] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(25)
+[2026-02-03 20:16:48.818] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_unrolling.cpp
+[2026-02-03 20:16:48.818] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(23) 102ms
+[2026-02-03 20:16:48.819] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(24) 102ms
+[2026-02-03 20:16:48.819] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(25) 5ms
+[2026-02-03 20:16:48.821] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(26)
+[2026-02-03 20:16:48.821] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:16:48.821] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(26) 0ms
+[2026-02-03 20:16:48.930] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(27)
+[2026-02-03 20:16:48.930] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(27) 0ms
+[2026-02-03 20:17:09.102] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(28)
+[2026-02-03 20:17:09.102] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(29)
+[2026-02-03 20:17:09.103] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(28) 0ms
+[2026-02-03 20:17:09.103] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(29) 0ms
+[2026-02-03 20:17:09.147] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:09.147] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:09.147] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:09.181] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:09.318] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:09.318] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didOpen
+[2026-02-03 20:17:09.318] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didOpen 0ms
+[2026-02-03 20:17:09.318] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-542255.cpp]
+[2026-02-03 20:17:09.392] [info] [thread 479117] [Document.cpp:206] Start building PCH for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp, command: [ /usr/lib/llvm-14/bin/clang -cc1 -triple x86_64-pc-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name test_loop_fusion_direct.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -mllvm -treat-scalable-fixed-error-as-warning -debugger-tuning=gdb -fcoverage-compilation-dir=/home/pama/code/only_test -resource-dir /home/pama/clice/lib/clang/21 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /home/pama/clice/lib/clang/21/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -std=c++20 -fdeprecated-macro -fdebug-compilation-dir=/home/pama/code/only_test -ferror-limit 19 -fgnuc-version=4.2.1 -fno-implicit-modules -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c++ /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp]
+[2026-02-03 20:17:09.392] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(30)
+[2026-02-03 20:17:09.396] [info] [thread 479117] [Document.cpp:234] Building PCH successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:09.396] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-ea9ff8.cpp]
+[2026-02-03 20:17:09.479] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(31)
+[2026-02-03 20:17:09.481] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:09.481] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(30) 89ms
+[2026-02-03 20:17:09.482] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(31) 3ms
+[2026-02-03 20:17:14.856] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(32)
+[2026-02-03 20:17:14.856] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(32) 0ms
+[2026-02-03 20:17:15.021] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(33)
+[2026-02-03 20:17:15.022] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:15.022] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(33) 0ms
+[2026-02-03 20:17:15.051] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(34)
+[2026-02-03 20:17:15.052] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(34) 0ms
+[2026-02-03 20:17:15.127] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(35)
+[2026-02-03 20:17:15.127] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(35) 0ms
+[2026-02-03 20:17:15.159] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(36)
+[2026-02-03 20:17:15.160] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:15.160] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(36) 0ms
+[2026-02-03 20:17:15.194] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:15.194] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:15.210] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:15.223] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:15.228] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didOpen
+[2026-02-03 20:17:15.228] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didOpen 0ms
+[2026-02-03 20:17:15.228] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-b450ad.cpp]
+[2026-02-03 20:17:15.321] [info] [thread 479117] [Document.cpp:206] Start building PCH for /home/pama/code/only_test/tests/test_dead_code.cpp, command: [ /usr/lib/llvm-14/bin/clang -cc1 -triple x86_64-pc-linux-gnu -fsyntax-only -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name test_dead_code.cpp -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=all -fmath-errno -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -target-cpu x86-64 -tune-cpu generic -mllvm -treat-scalable-fixed-error-as-warning -debugger-tuning=gdb -fcoverage-compilation-dir=/home/pama/code/only_test -resource-dir /home/pama/clice/lib/clang/21 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/x86_64-linux-gnu/c++/13 -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/backward -internal-isystem /home/pama/clice/lib/clang/21/include -internal-isystem /usr/local/include -internal-isystem /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../x86_64-linux-gnu/include -internal-externc-isystem /usr/include/x86_64-linux-gnu -internal-externc-isystem /include -internal-externc-isystem /usr/include -std=c++20 -fdeprecated-macro -fdebug-compilation-dir=/home/pama/code/only_test -ferror-limit 19 -fgnuc-version=4.2.1 -fno-implicit-modules -fcxx-exceptions -fexceptions -faddrsig -D__GCC_HAVE_DWARF2_CFI_ASM=1 -x c++ /home/pama/code/only_test/tests/test_dead_code.cpp]
+[2026-02-03 20:17:15.321] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(37)
+[2026-02-03 20:17:15.325] [info] [thread 479117] [Document.cpp:234] Building PCH successfully for /home/pama/code/only_test/tests/test_dead_code.cpp
+[2026-02-03 20:17:15.325] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-779703.cpp]
+[2026-02-03 20:17:15.398] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_dead_code.cpp
+[2026-02-03 20:17:15.399] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(37) 77ms
+[2026-02-03 20:17:15.826] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(38)
+[2026-02-03 20:17:15.826] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(39)
+[2026-02-03 20:17:15.827] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(38) 0ms
+[2026-02-03 20:17:15.827] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(39) 0ms
+[2026-02-03 20:17:17.359] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(40)
+[2026-02-03 20:17:17.359] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(40) 0ms
+[2026-02-03 20:17:25.499] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:25.499] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(41)
+[2026-02-03 20:17:25.500] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(41) 0ms
+[2026-02-03 20:17:25.500] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(42)
+[2026-02-03 20:17:25.500] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(43)
+[2026-02-03 20:17:25.500] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(42) 0ms
+[2026-02-03 20:17:25.500] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(43) 0ms
+[2026-02-03 20:17:25.509] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(44)
+[2026-02-03 20:17:25.509] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(45)
+[2026-02-03 20:17:25.509] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(44) 0ms
+[2026-02-03 20:17:25.509] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(45) 0ms
+[2026-02-03 20:17:25.603] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(46)
+[2026-02-03 20:17:25.603] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(46) 0ms
+[2026-02-03 20:17:25.724] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(47)
+[2026-02-03 20:17:25.724] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(47) 0ms
+[2026-02-03 20:17:25.796] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(48)
+[2026-02-03 20:17:25.796] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(48) 0ms
+[2026-02-03 20:17:27.519] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(49)
+[2026-02-03 20:17:27.519] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(49) 0ms
+[2026-02-03 20:17:32.766] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(50)
+[2026-02-03 20:17:32.766] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(50) 0ms
+[2026-02-03 20:17:33.264] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(51)
+[2026-02-03 20:17:33.264] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(51) 0ms
+[2026-02-03 20:17:33.602] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(52)
+[2026-02-03 20:17:33.602] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(52) 0ms
+[2026-02-03 20:17:34.615] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(53)
+[2026-02-03 20:17:34.615] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(54)
+[2026-02-03 20:17:34.615] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(53) 0ms
+[2026-02-03 20:17:34.615] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(54) 0ms
+[2026-02-03 20:17:34.666] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(55)
+[2026-02-03 20:17:34.666] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(55) 0ms
+[2026-02-03 20:17:34.668] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(56)
+[2026-02-03 20:17:34.668] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(56) 0ms
+[2026-02-03 20:17:34.668] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(57)
+[2026-02-03 20:17:34.668] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(57) 0ms
+[2026-02-03 20:17:34.845] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(58)
+[2026-02-03 20:17:34.846] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(58) 0ms
+[2026-02-03 20:17:34.975] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(59)
+[2026-02-03 20:17:34.975] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(59) 0ms
+[2026-02-03 20:17:35.155] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:35.425] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(60)
+[2026-02-03 20:17:35.425] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(61)
+[2026-02-03 20:17:35.425] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(61) 0ms
+[2026-02-03 20:17:35.425] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(60) 0ms
+[2026-02-03 20:17:36.267] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:36.597] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:37.559] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:37.576] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(62)
+[2026-02-03 20:17:37.576] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(63)
+[2026-02-03 20:17:37.576] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(62) 0ms
+[2026-02-03 20:17:37.576] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(63) 0ms
+[2026-02-03 20:17:37.579] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(64)
+[2026-02-03 20:17:37.579] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(64) 0ms
+[2026-02-03 20:17:37.581] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/references(65)
+[2026-02-03 20:17:37.581] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/references(65) 0ms
+[2026-02-03 20:17:37.612] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(66)
+[2026-02-03 20:17:37.612] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(66) 0ms
+[2026-02-03 20:17:37.637] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(67)
+[2026-02-03 20:17:37.638] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(67) 0ms
+[2026-02-03 20:17:37.639] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(68)
+[2026-02-03 20:17:37.640] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(68) 0ms
+[2026-02-03 20:17:39.233] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/hover(69)
+[2026-02-03 20:17:39.234] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/hover(69) 0ms
+[2026-02-03 20:17:39.301] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:39.301] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(70)
+[2026-02-03 20:17:39.302] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(70) 0ms
+[2026-02-03 20:17:39.355] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:39.355] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:39.355] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:39.540] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:39.540] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:39.540] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-066a4e.cpp]
+[2026-02-03 20:17:39.610] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:39.610] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-8ba388.cpp]
+[2026-02-03 20:17:39.682] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(71)
+[2026-02-03 20:17:39.682] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(71) 0ms
+[2026-02-03 20:17:39.690] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:39.693] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/foldingRange(72)
+[2026-02-03 20:17:39.693] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/foldingRange(72) 0ms
+[2026-02-03 20:17:40.076] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(73)
+[2026-02-03 20:17:40.076] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(74)
+[2026-02-03 20:17:40.076] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(73) 0ms
+[2026-02-03 20:17:40.076] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(74) 0ms
+[2026-02-03 20:17:40.094] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:40.094] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(75)
+[2026-02-03 20:17:40.094] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(75) 0ms
+[2026-02-03 20:17:40.199] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(76)
+[2026-02-03 20:17:40.199] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(76) 0ms
+[2026-02-03 20:17:40.547] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didSave
+[2026-02-03 20:17:40.547] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didSave 0ms
+[2026-02-03 20:17:40.646] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(77)
+[2026-02-03 20:17:40.646] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(77) 0ms
+[2026-02-03 20:17:40.833] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(78)
+[2026-02-03 20:17:40.833] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(78) 0ms
+[2026-02-03 20:17:41.105] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(79)
+[2026-02-03 20:17:41.105] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(80)
+[2026-02-03 20:17:41.105] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(79) 0ms
+[2026-02-03 20:17:41.105] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(80) 0ms
+[2026-02-03 20:17:41.241] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(81)
+[2026-02-03 20:17:41.241] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(81) 0ms
+[2026-02-03 20:17:41.251] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(82)
+[2026-02-03 20:17:41.251] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(82) 0ms
+[2026-02-03 20:17:41.390] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(83)
+[2026-02-03 20:17:41.390] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(83) 0ms
+[2026-02-03 20:17:42.003] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(84)
+[2026-02-03 20:17:42.003] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:42.003] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(84) 0ms
+[2026-02-03 20:17:42.017] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(85)
+[2026-02-03 20:17:42.017] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(85) 0ms
+[2026-02-03 20:17:42.482] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:42.594] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(86)
+[2026-02-03 20:17:42.595] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(86) 0ms
+[2026-02-03 20:17:42.782] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/hover(87)
+[2026-02-03 20:17:42.782] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/hover(87) 0ms
+[2026-02-03 20:17:43.062] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(88)
+[2026-02-03 20:17:43.062] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(89)
+[2026-02-03 20:17:43.063] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(88) 0ms
+[2026-02-03 20:17:43.063] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(89) 0ms
+[2026-02-03 20:17:43.080] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:43.081] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:43.968] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:43.968] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:43.968] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-91e4df.cpp]
+[2026-02-03 20:17:44.088] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:44.088] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-f29831.cpp]
+[2026-02-03 20:17:44.162] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(90)
+[2026-02-03 20:17:44.163] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(90) 0ms
+[2026-02-03 20:17:44.165] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:44.311] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/references(91)
+[2026-02-03 20:17:44.311] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:44.311] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:44.311] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/references(91) 0ms
+[2026-02-03 20:17:44.311] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-7c472b.cpp]
+[2026-02-03 20:17:44.395] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:44.395] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-4979af.cpp]
+[2026-02-03 20:17:44.486] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:44.491] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(92)
+[2026-02-03 20:17:44.491] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(92) 0ms
+[2026-02-03 20:17:44.675] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(93)
+[2026-02-03 20:17:44.675] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(93) 0ms
+[2026-02-03 20:17:44.953] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:44.953] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(94)
+[2026-02-03 20:17:44.954] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(94) 0ms
+[2026-02-03 20:17:45.293] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(95)
+[2026-02-03 20:17:45.293] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(95) 0ms
+[2026-02-03 20:17:48.280] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(96)
+[2026-02-03 20:17:48.280] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(96) 0ms
+[2026-02-03 20:17:48.445] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(97)
+[2026-02-03 20:17:48.445] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(97) 0ms
+[2026-02-03 20:17:48.623] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:48.623] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:48.623] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-d5094f.cpp]
+[2026-02-03 20:17:48.723] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:48.723] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-d99ae8.cpp]
+[2026-02-03 20:17:48.797] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(98)
+[2026-02-03 20:17:48.797] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:48.797] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(98) 0ms
+[2026-02-03 20:17:48.800] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:48.924] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:48.924] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:48.924] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-9e5ba6.cpp]
+[2026-02-03 20:17:49.001] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:49.002] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-0ebb0d.cpp]
+[2026-02-03 20:17:49.086] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:49.235] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(99)
+[2026-02-03 20:17:49.235] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(100)
+[2026-02-03 20:17:49.235] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(99) 0ms
+[2026-02-03 20:17:49.235] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(100) 0ms
+[2026-02-03 20:17:51.584] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:52.502] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(101)
+[2026-02-03 20:17:52.502] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(101) 0ms
+[2026-02-03 20:17:52.841] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(102)
+[2026-02-03 20:17:52.841] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(102) 0ms
+[2026-02-03 20:17:52.843] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(103)
+[2026-02-03 20:17:52.843] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(103) 0ms
+[2026-02-03 20:17:52.947] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:52.947] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:52.947] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-ab6c51.cpp]
+[2026-02-03 20:17:53.075] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:53.075] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-4a20a2.cpp]
+[2026-02-03 20:17:53.147] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(104)
+[2026-02-03 20:17:53.147] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(104) 0ms
+[2026-02-03 20:17:53.149] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:53.291] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:17:58.990] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:17:58.990] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:17:58.990] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-8fee15.cpp]
+[2026-02-03 20:17:59.065] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:17:59.065] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-9059ef.cpp]
+[2026-02-03 20:17:59.138] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:19:52.976] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/semanticTokens/full(105)
+[2026-02-03 20:19:52.976] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(106)
+[2026-02-03 20:19:52.988] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/semanticTokens/full(105) 12ms
+[2026-02-03 20:19:52.988] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(106) 12ms
+[2026-02-03 20:19:55.089] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(107)
+[2026-02-03 20:19:55.090] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(107) 0ms
+[2026-02-03 20:19:56.396] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:19:56.396] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(108)
+[2026-02-03 20:19:56.396] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(108) 0ms
+[2026-02-03 20:24:53.409] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(109)
+[2026-02-03 20:24:53.409] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(109) 0ms
+[2026-02-03 20:29:53.321] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(110)
+[2026-02-03 20:29:53.322] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(110) 0ms
+[2026-02-03 20:33:49.869] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:34:21.030] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didChange
+[2026-02-03 20:34:21.031] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didChange 0ms
+[2026-02-03 20:34:21.031] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-82e9d4.cpp]
+[2026-02-03 20:34:21.119] [info] [thread 479117] [Document.cpp:261] PCH is already up-to-date for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:34:21.119] [info] [thread 479117] [Toolchain.cpp:63] Execute command: [/usr/bin/clang++ -### -fsyntax-only -std=c++20 -resource-dir /home/pama/clice/lib/clang/21 /tmp/query-toolchain-d5fdd7.cpp]
+[2026-02-03 20:34:21.224] [info] [thread 479117] [Document.cpp:357] Building AST successfully for /home/pama/code/only_test/tests/test_loop_fusion_direct.cpp
+[2026-02-03 20:34:53.079] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentSymbol(111)
+[2026-02-03 20:34:53.081] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentSymbol(111) 2ms
+[2026-02-03 20:39:52.966] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(112)
+[2026-02-03 20:39:52.985] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(112) 18ms
+[2026-02-03 20:44:53.560] [info] [thread 479117] [Server.cpp:156] Ignore unhandled method: $/cancelRequest
+[2026-02-03 20:49:53.925] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/inlayHint(113)
+[2026-02-03 20:49:53.926] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/inlayHint(113) 0ms
+[2026-02-03 20:54:53.032] [info] [thread 479117] [Server.cpp:174] <-- Handling notification: textDocument/didSave
+[2026-02-03 20:54:53.032] [info] [thread 479117] [Server.cpp:181] --> Handled notification: textDocument/didSave 0ms
+[2026-02-03 20:59:53.453] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/documentLink(114)
+[2026-02-03 20:59:53.455] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/documentLink(114) 1ms
+[2026-02-03 21:04:10.539] [info] [thread 479117] [Server.cpp:164] <-- Handling request: textDocument/definition(115)
+[2026-02-03 21:04:10.540] [info] [thread 479117] [Server.cpp:171] --> Handled request: textDocument/definition(115) 1ms
+[2026-02-03 21:04:12.614] [info] [thread 479117] [clice.cc:133] clice exit normally!
