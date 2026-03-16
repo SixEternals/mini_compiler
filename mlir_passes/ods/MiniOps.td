@@ -1,0 +1,98 @@
+//===- MiniOps.td - ODS definitions for mini dialect -----------*- tablegen -*-===//
+//
+// This file defines a minimal mini dialect in ODS form for learning purpose.
+//
+//===----------------------------------------------------------------------===//
+
+#ifndef MINI_OPS
+#define MINI_OPS
+
+include "mlir/IR/OpBase.td"
+
+def Mini_Dialect : Dialect {
+  let name = "mini";
+  let cppNamespace = "::mini";
+  let summary = "Mini dialect used by the toy end-to-end compiler";
+  let description = [{
+    A tiny dialect used to describe simple neural network operations
+    (linear/relu/add/add_relu/linear_relu) for experimenting with MLIR passes.
+  }];
+}
+
+class Mini_Op<string mnemonic> : Op<Mini_Dialect, mnemonic>;
+
+def Mini_LinearOp : Mini_Op<"linear"> {
+  let summary = "Linear op with external weight/bias names";
+  let description = [{
+    Semantically: output = linear(input, weight, bias).
+    weight/bias are embedded as dense attributes for lowering to standard
+    dialects. weight_name/bias_name are retained for debug/runtime mapping.
+  }];
+
+  let arguments = (ins
+    AnyTensor:$input,
+    ElementsAttr:$weight,
+    ElementsAttr:$bias,
+    StrAttr:$weight_name,
+    StrAttr:$bias_name
+  );
+  let results = (outs AnyTensor:$output);
+}
+
+def Mini_ReluOp : Mini_Op<"relu"> {
+  let summary = "ReLU activation";
+  let arguments = (ins AnyTensor:$input);
+  let results = (outs AnyTensor:$output);
+}
+
+def Mini_AddOp : Mini_Op<"add"> {
+  let summary = "Elementwise add";
+  let arguments = (ins
+    AnyTensor:$lhs,
+    AnyTensor:$rhs
+  );
+  let results = (outs AnyTensor:$output);
+}
+
+def Mini_AddReluOp : Mini_Op<"add_relu"> {
+  let summary = "Fused elementwise add + relu";
+  let arguments = (ins
+    AnyTensor:$lhs,
+    AnyTensor:$rhs,
+    BoolAttr:$fused_relu
+  );
+  let results = (outs AnyTensor:$output);
+}
+
+def Mini_LinearReluOp : Mini_Op<"linear_relu"> {
+  let summary = "Fused linear + relu";
+  let arguments = (ins
+    AnyTensor:$input,
+    ElementsAttr:$weight,
+    ElementsAttr:$bias,
+    StrAttr:$weight_name,
+    StrAttr:$bias_name,
+    BoolAttr:$fused_relu
+  );
+  let results = (outs AnyTensor:$output);
+}
+
+// new op
+def Mini_LayerNormOp : Mini_Op<"layer_norm">{
+  let summary = "LayerNorm on last dim for rank-2 tensor";
+  let description = [{
+    y[i, j] = ((x[i, j]) - mean_i) / sqrt(var_i + epsilon)) * gamma[j] + beta[j]
+    Current teaching version: rank-2 static tensors only.
+    We will add unranked support in the future.
+  }];
+  let arguments = (ins 
+    AnyTensor:$input, // [M, N]
+    AnyTensor:$gamma, // [N]
+    AnyTensor:$beta,  // [N]
+    F32Attr:$epsilon 
+  );
+  let results = (outs AnyTensor:$output); // [M, N]
+  let hasVerifier = 1;
+}
+
+#endif // MINI_OPS

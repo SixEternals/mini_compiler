@@ -1,0 +1,40 @@
+#include "MiniOps.td"
+
+// 定义约束
+Constraint HasOneUse(op: Op) [{
+  return ::llvm::success(op->hasOneUse());
+}];
+
+// PDLL version of: linear(x, w, b) + relu -> linear_relu(x, w, b, true)
+// 定义模式
+Pattern FuseLinearReluPDLL {
+  // op<...> 匹配特定类型的操作
+  let linear = op<mini.linear>(input: Value) {
+    weight = weight: Attr,
+    bias = bias: Attr,
+    weight_name = weight_name: Attr,
+    bias_name = bias_name: Attr
+  };
+  HasOneUse(linear);
+
+  let root = op<mini.relu>(linear);
+  // 定义重写逻辑
+  rewrite root with {
+    replace root with op<mini.linear_relu>(input) {
+      weight = weight,
+      bias = bias,
+      weight_name = weight_name,
+      bias_name = bias_name,
+      fused_relu = attr<"true">
+    };
+    erase linear;
+  };
+}
+
+// PDLL version of: relu(relu(x)) -> relu(x)
+Pattern RemoveRedundantReluPDLL {
+  let root = op<mini.relu>(inner: Op<mini.relu>);
+  rewrite root with {
+    replace root with inner;
+  };
+}
