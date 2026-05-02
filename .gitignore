@@ -6,4 +6,4 @@ relay-mlir/
 skills/
 doc/
 .cache/
-.vscode/
+.vscode/build/
