@@ -48,6 +48,52 @@ class AddOp:
 
 
 @dataclass(frozen=True)
+class FlattenOp:
+    name: str
+    input_name: str
+    output_name: str
+    start_dim: int
+    end_dim: int
+
+
+@dataclass(frozen=True)
+class Conv2dOp:
+    name: str
+    input_name: str
+    output_name: str
+    weight_name: str
+    bias_name: str
+    kernel_size: Tuple[int, int]
+    stride: Tuple[int, int]
+    padding: Tuple[int, int]
+    groups: int
+
+
+@dataclass(frozen=True)
+class BatchNormOp:
+    name: str
+    input_name: str
+    output_name: str
+    weight_name: str
+    bias_name: str
+    running_mean_name: str
+    running_var_name: str
+    eps: float
+
+
+@dataclass(frozen=True)
+class MaxPool2dOp:
+    name: str
+    input_name: str
+    output_name: str
+    kernel_size: Tuple[int, int]
+    stride: Tuple[int, int]
+    padding: Tuple[int, int]
+
+
+# Deprecated — kept for backward compatibility with old codegen pipeline.
+# These are no longer used by the mid-level optimizer.
+@dataclass(frozen=True)
 class AddReluOp:
     name: str
     lhs_name: str
@@ -66,7 +112,8 @@ class LinearReluOp:
     fused_relu: bool = True
 
 
-Op = Union[LinearOp, ReluOp, AddOp, AddReluOp, LinearReluOp]
+Op = Union[LinearOp, ReluOp, AddOp, FlattenOp, Conv2dOp, BatchNormOp, MaxPool2dOp,
+           AddReluOp, LinearReluOp]
 
 
 @dataclass

@@ -134,7 +134,7 @@ def run_fusion_stage(
     lines += [
         "",
         "## 4. 阶段验收",
-        f"- `model.std.tensor.mlir` 是否含 mini 方言: {'是' if '\"mini.' in std_tensor_text else '否'}",
+        "- `model.std.tensor.mlir` 是否含 mini 方言: " + ("是" if '"mini.' in std_tensor_text else "否"),
         "- 说明：该阶段目标是 `PyTorch图 -> mini 融合 -> linalg/tensor`，不走独立手写 MLIR 输入。",
     ]
 

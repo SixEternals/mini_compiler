@@ -4,7 +4,8 @@ import re
 
 import numpy as np
 
-from .ir import AddOp, LinearOp, MiniProgram, ReluOp, TensorDesc
+from .ir import (AddOp, BatchNormOp, Conv2dOp, FlattenOp, LinearOp,
+                  MaxPool2dOp, MiniProgram, ReluOp, TensorDesc)
 
 # SSA名字合法化
 def _sanitize_ssa(name: str) -> str:
@@ -93,6 +94,74 @@ def emit_mlir(program: MiniProgram) -> str:
             lines.append(
                 f'    {ssa} = "mini.add"({value_map[op.lhs_name]}, {value_map[op.rhs_name]}) '
                 f": ({_tensor_type(lhs_desc)}, {_tensor_type(rhs_desc)}) -> {_tensor_type(out_desc)}"
+            )
+        elif isinstance(op, FlattenOp):
+            in_desc = program.tensors[op.input_name]
+            out_desc = program.tensors[op.output_name]
+            ssa = f"%{_sanitize_ssa(op.output_name)}"
+            value_map[op.output_name] = ssa
+            lines.append(
+                f'    {ssa} = "mini.flatten"({value_map[op.input_name]}) '
+                f'{{start_dim = {op.start_dim}, end_dim = {op.end_dim}}} '
+                f": ({_tensor_type(in_desc)}) -> {_tensor_type(out_desc)}"
+            )
+        elif isinstance(op, Conv2dOp):
+            in_desc = program.tensors[op.input_name]
+            out_desc = program.tensors[op.output_name]
+            ssa = f"%{_sanitize_ssa(op.output_name)}"
+            value_map[op.output_name] = ssa
+            if op.weight_name not in program.params or op.bias_name not in program.params:
+                raise KeyError(
+                    f"Missing conv2d parameter in program.params: "
+                    f"weight={op.weight_name}, bias={op.bias_name}"
+                )
+            weight_attr = _dense_attr(program.params[op.weight_name])
+            bias_attr = _dense_attr(program.params[op.bias_name])
+            lines.append(
+                f'    {ssa} = "mini.conv2d"({value_map[op.input_name]}) '
+                f'{{weight = {weight_attr}, bias = {bias_attr}, '
+                f'kernel_size = {list(op.kernel_size)}, '
+                f'stride = {list(op.stride)}, '
+                f'padding = {list(op.padding)}, '
+                f'groups = {op.groups}, '
+                f'weight_name = "{op.weight_name}", bias_name = "{op.bias_name}"}} '
+                f": ({_tensor_type(in_desc)}) -> {_tensor_type(out_desc)}"
+            )
+        elif isinstance(op, BatchNormOp):
+            in_desc = program.tensors[op.input_name]
+            out_desc = program.tensors[op.output_name]
+            ssa = f"%{_sanitize_ssa(op.output_name)}"
+            value_map[op.output_name] = ssa
+            param_names = [
+                op.weight_name, op.bias_name,
+                op.running_mean_name, op.running_var_name,
+            ]
+            for pn in param_names:
+                if pn not in program.params:
+                    raise KeyError(f"Missing batch_norm parameter: {pn}")
+            weight_attr = _dense_attr(program.params[op.weight_name])
+            bias_attr = _dense_attr(program.params[op.bias_name])
+            rm_attr = _dense_attr(program.params[op.running_mean_name])
+            rv_attr = _dense_attr(program.params[op.running_var_name])
+            lines.append(
+                f'    {ssa} = "mini.batch_norm"({value_map[op.input_name]}) '
+                f'{{weight = {weight_attr}, bias = {bias_attr}, '
+                f'running_mean = {rm_attr}, running_var = {rv_attr}, '
+                f'eps = {op.eps:f}, '
+                f'weight_name = "{op.weight_name}", bias_name = "{op.bias_name}"}} '
+                f": ({_tensor_type(in_desc)}) -> {_tensor_type(out_desc)}"
+            )
+        elif isinstance(op, MaxPool2dOp):
+            in_desc = program.tensors[op.input_name]
+            out_desc = program.tensors[op.output_name]
+            ssa = f"%{_sanitize_ssa(op.output_name)}"
+            value_map[op.output_name] = ssa
+            lines.append(
+                f'    {ssa} = "mini.max_pool2d"({value_map[op.input_name]}) '
+                f'{{kernel_size = {list(op.kernel_size)}, '
+                f'stride = {list(op.stride)}, '
+                f'padding = {list(op.padding)}}} '
+                f": ({_tensor_type(in_desc)}) -> {_tensor_type(out_desc)}"
             )
         else:
             raise TypeError(f"Unknown op type: {type(op)}")

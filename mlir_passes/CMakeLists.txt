@@ -1,5 +1,7 @@
-cmake_minimum_required(VERSION 3.20)
-project(MiniMlirOptTool LANGUAGES CXX C)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  cmake_minimum_required(VERSION 3.20)
+  project(MiniMlirOptTool LANGUAGES CXX C)
+endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
@@ -52,21 +54,13 @@ add_custom_command(
 
 add_custom_target(mini-ods-gen DEPENDS ${MINI_ODS_GEN_FILES})
 
-add_executable(mini-mlir-opt mini_opt_tool.cpp mini_ops.cpp)
-add_dependencies(mini-mlir-opt mini-ods-gen)
-target_include_directories(mini-mlir-opt PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${MINI_ODS_GEN_DIR})
-target_compile_options(mini-mlir-opt PRIVATE -fno-rtti -fno-exceptions)
-target_link_libraries(
-  mini-mlir-opt
-  PRIVATE
-  MLIRArithDialect
-  MLIRLinalgDialect
-  MLIRTensorDialect
-  MLIRDialectUtils
-  MLIRIR
-  MLIRParser
-  MLIRPass
-  MLIRFuncDialect
-  MLIRTransforms
-  LLVMSupport
-)
+add_library(MiniOpsLib STATIC mini_ops.cpp mini_passes.cpp linalg_fusion_passes.cpp)
+add_dependencies(MiniOpsLib mini-ods-gen)
+target_include_directories(MiniOpsLib
+  PUBLIC
+  ${CMAKE_CURRENT_SOURCE_DIR}
+  ${MINI_ODS_GEN_DIR}
+  ${LLVM_INCLUDE_DIRS}
+  ${MLIR_INCLUDE_DIRS})
+target_compile_options(MiniOpsLib PRIVATE -fno-rtti -fno-exceptions)
+target_link_libraries(MiniOpsLib PUBLIC LLVMDemangle)

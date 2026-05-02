@@ -6,7 +6,8 @@ from typing import Dict, Tuple
 import numpy as np
 import torch
 
-from .ir import AddOp, LinearOp, MiniProgram, ReluOp, TensorDesc
+from .ir import (AddOp, BatchNormOp, Conv2dOp, FlattenOp, LinearOp,
+                  MaxPool2dOp, MiniProgram, ReluOp, TensorDesc)
 
 
 @dataclass
@@ -63,16 +64,24 @@ def _to_program(exported: torch.export.ExportedProgram) -> MiniProgram:
         raise ValueError(f"Input tensor '{input_name}' has no metadata")
 
     params = {}
-    # 语义约束：参数仅从 graph_signature.inputs_to_parameters 收集
-    # （即模型参数；不在这里处理 buffer/其他常量源）
+    # 语义约束：参数从 graph_signature.inputs_to_parameters 收集
     for placeholder_name, state_name in exported.graph_signature.inputs_to_parameters.items():
-        # 语义约束：参数先转到 CPU contiguous，再落到 numpy float32
         p = exported.state_dict[state_name].detach().cpu().contiguous()
         if p.dtype != torch.float32:
             raise NotImplementedError(
                 f"Only float32 parameters are supported now, got {p.dtype} in '{state_name}'"
             )
         params[placeholder_name] = p.numpy().astype(np.float32, copy=False)
+
+    # 语义约束：buffer 从 graph_signature.inputs_to_buffers 收集
+    # （例如 batch_norm 的 running_mean / running_var）
+    for placeholder_name, buffer_name in exported.graph_signature.inputs_to_buffers.items():
+        b = exported.state_dict[buffer_name].detach().cpu().contiguous()
+        if b.dtype != torch.float32:
+            raise NotImplementedError(
+                f"Only float32 buffers are supported now, got {b.dtype} in '{buffer_name}'"
+            )
+        params[placeholder_name] = b.numpy().astype(np.float32, copy=False)
 
     ops = []
     output_name = ""
@@ -158,11 +167,97 @@ def _to_program(exported: torch.export.ExportedProgram) -> MiniProgram:
                         output_name=node.name,
                     )
                 )
+            elif target == "aten.flatten.using_ints":
+                x_node = _as_node(node.args[0], f"{node.name}.input")
+                start_dim = int(node.args[1])
+                end_dim = int(node.args[2])
+                ops.append(
+                    FlattenOp(
+                        name=node.name,
+                        input_name=x_node.name,
+                        output_name=node.name,
+                        start_dim=start_dim,
+                        end_dim=end_dim,
+                    )
+                )
+            elif target in ("aten.convolution.default", "aten.conv2d.default"):
+                x_node = _as_node(node.args[0], f"{node.name}.input")
+                w_node = _as_node(node.args[1], f"{node.name}.weight")
+                b_node = _as_node(node.args[2], f"{node.name}.bias") if node.args[2] is not None else None
+                stride = tuple(int(s) for s in node.args[3])
+                padding = tuple(int(p) for p in node.args[4])
+                # args[5]=dilation, args[6]=transposed, args[7]=output_padding, args[8]=groups
+                groups = int(node.args[8]) if len(node.args) > 8 else 1
+
+                # Infer kernel_size from weight shape
+                w_shape = tensors[w_node.name].shape
+                if len(w_shape) == 4:  # OIWH or OCHW format
+                    kernel_size = (int(w_shape[2]), int(w_shape[3]))
+
+                bias_name = b_node.name if b_node is not None else ""
+                if b_node is None:
+                    # Create zero bias as a param if no bias
+                    out_channels = w_shape[0]
+                    zero_bias = np.zeros(out_channels, dtype=np.float32)
+                    bias_name = f"{node.name}_zero_bias"
+                    params[bias_name] = zero_bias
+
+                ops.append(
+                    Conv2dOp(
+                        name=node.name,
+                        input_name=x_node.name,
+                        output_name=node.name,
+                        weight_name=w_node.name,
+                        bias_name=bias_name,
+                        kernel_size=kernel_size,
+                        stride=stride,
+                        padding=padding,
+                        groups=groups,
+                    )
+                )
+            elif target in ("aten.max_pool2d_with_indices.default", "aten.max_pool2d.default"):
+                x_node = _as_node(node.args[0], f"{node.name}.input")
+                kernel_size = tuple(int(k) for k in node.args[1])
+                stride = tuple(int(s) for s in node.args[2]) if len(node.args) > 2 else kernel_size
+                padding = tuple(int(p) for p in node.args[3]) if len(node.args) > 3 else (0, 0)
+                ops.append(
+                    MaxPool2dOp(
+                        name=node.name,
+                        input_name=x_node.name,
+                        output_name=node.name,
+                        kernel_size=kernel_size,
+                        stride=stride,
+                        padding=padding,
+                    )
+                )
+            elif target in ("aten._native_batch_norm_legit_functional.default",
+                          "aten.batch_norm.default",
+                          "aten._native_batch_norm_legit_no_training.default"):
+                x_node = _as_node(node.args[0], f"{node.name}.input")
+                w_node = _as_node(node.args[1], f"{node.name}.weight")
+                b_node = _as_node(node.args[2], f"{node.name}.bias")
+                rm_node = _as_node(node.args[3], f"{node.name}.running_mean")
+                rv_node = _as_node(node.args[4], f"{node.name}.running_var")
+                eps = float(node.args[7]) if len(node.args) > 7 else 1e-5
+                ops.append(
+                    BatchNormOp(
+                        name=node.name,
+                        input_name=x_node.name,
+                        output_name=node.name,
+                        weight_name=w_node.name,
+                        bias_name=b_node.name,
+                        running_mean_name=rm_node.name,
+                        running_var_name=rv_node.name,
+                        eps=eps,
+                    )
+                )
             else:
                 # 语义约束：非白名单算子直接拒绝，避免语义泄漏到后续 pass
                 raise NotImplementedError(
-                    f"Unsupported op '{target}'. Current minimal compiler supports "
-                    "aten.linear.default, aten.relu.default and aten.add.Tensor only."
+                    f"Unsupported op '{target}'. Current supported ops: "
+                    "aten.linear.default, aten.relu.default, aten.add.Tensor, "
+                    "aten.flatten.using_ints, aten.convolution.default, "
+                    "aten.max_pool2d_with_indices.default, aten.batch_norm.default"
                 )
         elif node.op == "output":
             ret = node.args[0]
